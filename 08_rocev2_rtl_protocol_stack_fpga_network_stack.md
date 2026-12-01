@@ -11,6 +11,7 @@
 在 `hls/rocev2/rocev2.cpp` 中，整个 RoCEv2 协议栈按标准网络层次拆为 4 个全流水（`#pragma HLS DATAFLOW`、`II=1`）硬件级联模块，默认位宽 `WIDTH = 512 bit`（322 MHz 下轻松跑满 100 Gbps，支持 64/128/256/512 bit 参数化）：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     subgraph NET["网络侧 (MAC / IP 帧)"]
         RX["s_axis_rx_data"]
@@ -98,6 +99,7 @@ RoCEv2 区别于普通 UDP 的第一道硬门槛就是 **ICRC（Invariant CRC，
 ### 4.1 接收通路（RX Pipeline）：严格保序与单边操作执行
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     IN["UDP Payload<br/>(BTH+ExH+Data)"] --> P_IBH["rx_process_ibh<br/>解析 12B BTH<br/>剥离移位"]
     P_IBH --> P_EXH["rx_process_exh<br/>预解析 RETH/AETH/ImmDt"]
@@ -147,6 +149,7 @@ flowchart LR
 `fpga-network-stack` 展示了经典的**零拷贝、纯元数据重传架构**（不把发送过的 Payload 缓存在昂贵的片上 BRAM 中，而是只缓存元数据，重传时重新通过 `localAddr` 从主机/HBM 内存读取数据）：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     TX["generate_ibh + local_req_handler"] -->|INSERT: qpn, psn, op, laddr, raddr, len| PTR["retrans_pointer_table<br/>(每 QP 维护链表 head/tail + QP 写锁)"]
     RX["rx_ibh_fsm (收到有效 ACK)"] -->|RELEASE: 释放 <= acked_psn 节点| PTR

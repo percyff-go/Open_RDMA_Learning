@@ -16,6 +16,7 @@ Corundum 给出了一个极其优雅的教科书级设计：**片上 BRAM/URAM �
 Corundum 每个 `mqnic_interface` 内部实例化了 **4 个队列管理器实例**（底层只复用 2 个 RTL 模块：`queue_manager` 和 `cpl_queue_manager`）：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     subgraph H2D["Host → Device (queue_manager)"]
         TXQ["TX Queue Manager<br/>(默认 8,192 队列)"]
@@ -89,6 +90,7 @@ Corundum 将单条队列的全部元数据压缩在 **128 bit（16 字节）** �
 Corundum 引入了**影子指针（Shadow Pointer）**概念，通过一个小巧的 **Operation Table**（默认 32 项，存放在分布式 RAM/LUTRAM 中，仅跟踪在途操作）实现**乱序完成、顺序提交**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e3a5f", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#38bdf8", "textColor": "#f8fafc", "actorBkg": "#1e3a5f", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "actorLineColor": "#60a5fa", "signalColor": "#38bdf8", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#1e293b", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc", "noteBkgColor": "#312e81", "noteBorderColor": "#818cf8", "noteTextColor": "#f8fafc"}}}%%
 sequenceDiagram
     participant DRV as Host 驱动
     participant QM as queue_manager (BRAM + OpTable)

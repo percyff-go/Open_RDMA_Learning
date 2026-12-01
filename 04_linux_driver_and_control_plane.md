@@ -12,6 +12,7 @@
 Corundum 一份完全相同的 Linux 驱动代码，无需任何板级硬编码宏，就能驱动 25+ 款 Xilinx/Intel FPGA 板卡以及不同队列数、端口数、功能开关的综合镜像。秘诀在于其**类似 PCIe Capability List 的 Register Block 链表架构**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     B0["BAR0 + 0x0000<br/>FW_ID RB (0xFFFFFFFF)<br/>fpga_id / fw_ver / git_hash"] -- "NEXT_PTR" --> B1["CLK_INFO RB (0xC008)<br/>核心时钟频率与周期"]
     B1 -- "NEXT_PTR" --> B2["PHC RB (0xC080)<br/>PTP 硬件时钟寄存器"]

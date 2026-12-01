@@ -22,6 +22,7 @@
 Corundum 把 DMA 交互抽象为**“描述符流 + 共享分段片上 Scratchpad RAM”**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     subgraph PCIE_DMA["dma_if_pcie (PCIe 侧)"]
         RD["dma_if_pcie_rd<br/>拆 MRRS 发 MRd TLP<br/>收乱序 CplD 直接按地址写入 RAM"]
@@ -54,6 +55,7 @@ flowchart LR
 对照 `docs/source/operations.rst` 与 `tx_engine.v` / `mqnic_tx.c`，一笔数据包从 Linux 内核到网线发出再回收的完整生命周期共经历 **7 个阶段**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e3a5f", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#38bdf8", "textColor": "#f8fafc", "actorBkg": "#1e3a5f", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "actorLineColor": "#60a5fa", "signalColor": "#38bdf8", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#1e293b", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc", "noteBkgColor": "#312e81", "noteBorderColor": "#818cf8", "noteTextColor": "#f8fafc"}}}%%
 sequenceDiagram
     participant OS as Linux 内核 / mqnic_tx.c
     participant QM as TX queue_manager
@@ -94,6 +96,7 @@ sequenceDiagram
 接收方向驱动首先在 `mqnic_open_rx_ring()` → `mqnic_refill_rx_buffers()` 中预先分配好主机内存页（`dev_alloc_pages`）并填满 RX 描述符环，再写 RXQ `prod_ptr` 通知硬件。
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e3a5f", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "lineColor": "#38bdf8", "textColor": "#f8fafc", "actorBkg": "#1e3a5f", "actorBorder": "#38bdf8", "actorTextColor": "#f8fafc", "actorLineColor": "#60a5fa", "signalColor": "#38bdf8", "signalTextColor": "#f8fafc", "labelBoxBkgColor": "#1e293b", "labelBoxBorderColor": "#38bdf8", "labelTextColor": "#f8fafc", "loopTextColor": "#f8fafc", "noteBkgColor": "#312e81", "noteBorderColor": "#818cf8", "noteTextColor": "#f8fafc"}}}%%
 sequenceDiagram
     participant MAC as Ethernet MAC + PHY
     participant L2 as mqnic_l2_ingress (PFC) + Async FIFO

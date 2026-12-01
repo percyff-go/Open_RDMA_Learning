@@ -14,6 +14,7 @@
 Corundum 采用**高度参数化、严格分层解耦**的模块化硬件设计。从主机 PCIe 到物理以太网口（QSFP28/SFP28），整个 FPGA 内部自顶向下分为 **5 个核心层级**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     subgraph HOST["Host 主机侧"]
         DRV["Linux mqnic 驱动 / 用户态工具"]
@@ -110,6 +111,7 @@ Corundum 内部严格区分了 4 种总线/平面，各自服务不同带宽与�
 100G 网卡要做到既满足线速吞吐，又便于时序收敛，时钟域规划是第一生命线。Corundum 的时钟域划分如下：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     subgraph PCIe_CLK["Core / PCIe Clock Domain (标称 250 MHz)"]
         DMA["PCIe DMA & AXI-Lite"]

@@ -16,6 +16,7 @@
 `open-rdma-rtl` 用 **12 个高度解耦的流水线模块（`M0`–`M11`）** 完整给出了现代 RNIC 的工程答案：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     subgraph TX["TX 控制、页表翻译与多路径封装 (M0 → M3)"]
         M0["M0: Doorbell & TxMvp<br/>SlotTable → MrTable → QpState(PSN)<br/>→ PgtTable(MTT 页表翻译)"]
@@ -105,6 +106,7 @@ flowchart TB
 与传统 RoCEv2“一遇乱序就丢包”截然不同，`open-rdma-rtl` 的 RX 管线专为**多路径乱序到达**而设计：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     M4["M4: RxPacketBuffer<br/>4-Lane 槽位+Generation 防重用错乱"] --> M5["M5: RxPacketParser<br/>解析 Eth/IP/UDP/BTH/RETH/ECN"]
     M5 --> M6["M6: RxRqBitmapManager<br/>① 查 QPN/R_Key/窗口<br/>② 乱序写入 receiveBitmap<br/>③ 连续位前滑推进 ackPsn<br/>④ 发射 ACK / SACK / NAK"]

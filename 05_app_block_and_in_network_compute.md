@@ -13,6 +13,7 @@ Corundum 不仅是一张标准以太网网卡，还被设计为**在网计算（
 ## 1. `mqnic_app_block` 的九大接口全景
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     HOST["Host 驱动 / Auxiliary Driver"] -- "BAR2: s_axil_app_ctrl" --> APP["mqnic_app_block<br/>(用户自定义卸载/RDMA逻辑)"]
     APP -- "m_axil_ctrl<br/>(访问 NIC 内部寄存器)" --> NIC_CTRL["mqnic_core 控制空间"]

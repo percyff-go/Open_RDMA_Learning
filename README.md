@@ -42,6 +42,7 @@
 ## 2. 推荐学习路线
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     A["01 顶层硬件架构<br/>建立全局视图"] --> B["02 多队列引擎<br/>理解 SQ/RQ/CQ/EQ 底座"]
     B --> C["03 PCIe DMA 与数据通路<br/>打通 TX/RX 全链路"]

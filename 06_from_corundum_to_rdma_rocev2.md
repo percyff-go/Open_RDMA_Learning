@@ -22,6 +22,7 @@
 ## 2. Corundum 到 RoCEv2 RNIC 的能力复用矩阵
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     subgraph REUSE["✅ Corundum 已原生具备的底层基座"]
         R1["PCIe Gen3/4 DMA 引擎<br/>(dma_if_pcie + Segmented RAM)"]
@@ -94,6 +95,7 @@ flowchart TB
 ## 4. 补齐 RoCEv2 RNIC 所需的 7 大核心子系统架构图
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart TB
     subgraph SW["Host 软件侧 (Kernel Bypass)"]
         APP_SW["用户态应用 (MPI / NCCL / 存储引擎)"]

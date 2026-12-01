@@ -13,6 +13,7 @@
 - **RX 路径**：专门解析对端商用 RNIC 返回的 **ACK / NAK（含 RNR NAK）** 与交换机/对端发回的 **CNP（Congestion Notification Packet，OpCode `0x81`）**，闭环驱动本地重传与 DCQCN 限速。
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     subgraph CTRL["控制面"]
         CM["udp_RoCE_connection_manager<br/>UDP 端口 0x4321 硬件建链 FSM"]
@@ -143,6 +144,7 @@ localparam [511:0] MASK_FIELDS = {
 由于 `100G-verilog-RoCEv2-lite` 严格沿用 `verilog-ethernet` 的 AXI-Stream 协议接口（`s_eth_hdr_*` / `s_eth_payload_axis_*`、`s_udp_hdr_*`），它与 Corundum `mqnic_app_block`（第 05 篇）具有**天然的接口兼容性**：
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"darkMode": true, "background": "#0d1117", "primaryColor": "#1e293b", "primaryTextColor": "#f8fafc", "primaryBorderColor": "#38bdf8", "secondaryColor": "#1e3a5f", "secondaryTextColor": "#f8fafc", "secondaryBorderColor": "#60a5fa", "tertiaryColor": "#0f172a", "tertiaryTextColor": "#e2e8f0", "tertiaryBorderColor": "#64748b", "lineColor": "#38bdf8", "textColor": "#f8fafc", "edgeLabelBackground": "#1e293b", "clusterBkg": "#0f172a", "clusterBorder": "#475569"}}}%%
 flowchart LR
     COR_DMA["Corundum mqnic_core<br/>BAR2 控制面 + APP_DMA + DDR/HBM"] --> APP["mqnic_app_block"]
     subgraph APP["mqnic_app_block 内集成 RoCEv2-lite"]
